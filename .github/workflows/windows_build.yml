@@ -20,10 +20,11 @@ jobs:
       BOOST_ROOT: C:\local\boost_1_82_0
     steps:
       - uses: actions/checkout@v4
-      - name: Clone mod-playerbots
-        shell: bash
-        run: git clone https://github.com modules/mod-playerbots
-
+            - name: Clone mod-playerbots
+        uses: actions/checkout@v4
+        with:
+          repository: liyunfan1223/mod-playerbots
+          path: modules/mod-playerbots
       - name: Configure OS
         shell: bash
         env:
