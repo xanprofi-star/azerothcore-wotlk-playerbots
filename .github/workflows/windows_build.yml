@@ -1,8 +1,7 @@
 name: windows-build
 on:
+  workflow_dispatch:
   push:
-    branches: [ "Playerbot" ]
-  pull_request:
     branches: [ "Playerbot" ]
 
 concurrency:
@@ -21,8 +20,9 @@ jobs:
       BOOST_ROOT: C:\local\boost_1_82_0
     steps:
       - uses: actions/checkout@v4
-      - name: ccache
-        uses: hendrikmuhs/ccache-action@v1.2.13
+      - name: Clone mod-playerbots
+        shell: bash
+        run: git clone https://github.com modules/mod-playerbots
       - name: Configure OS
         shell: bash
         env:
@@ -33,4 +33,11 @@ jobs:
         shell: bash
         run: |
           export CTOOLS_BUILD=all
-          ./acore.sh compiler build
+          ./acore.sh compiler all
+      - name: Upload Server Archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: AzerothCore-Playerbots-Win64
+          path: |
+            env/dist/bin/RelWithDebInfo/*
+            env/dist/etc/*
