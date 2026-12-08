@@ -23,6 +23,7 @@ jobs:
       - name: Clone mod-playerbots
         shell: bash
         run: git clone https://github.com modules/mod-playerbots
+
       - name: Configure OS
         shell: bash
         env:
